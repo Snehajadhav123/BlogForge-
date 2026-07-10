@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Create New Post</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f0f4f8;
+            font-family: 'Segoe UI', sans-serif;
+        }
+        .page-header {
+            background: linear-gradient(135deg, #1a7a5e, #25a37a);
+            color: white;
+            padding: 1.5rem 2rem;
+            border-radius: 16px;
+            margin-bottom: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .page-header h2 {
+            margin: 0;
+            font-weight: 600;
+            font-size: 1.4rem;
+        }
+        .form-card {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+        }
+        .form-label {
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #6b7280;
+            margin-bottom: 6px;
+        }
+        .form-control {
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+            padding: 10px 14px;
+            font-size: 0.93rem;
+            color: #111827;
+            background-color: #f9fafb;
+            transition: all 0.2s;
+        }
+        .form-control:focus {
+            border-color: #25a37a;
+            background-color: #fff;
+            box-shadow: 0 0 0 3px rgba(37,163,122,0.15);
+        }
+        .form-control::placeholder {
+            color: #c4cad3;
+        }
+        textarea.form-control {
+            resize: vertical;
+            min-height: 140px;
+        }
+        .field-icon {
+            color: #25a37a;
+            font-size: 15px;
+            margin-right: 6px;
+        }
+        .label-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 6px;
+        }
+        .btn-cancel {
+            background-color: #f3f4f6;
+            color: #374151;
+            border: none;
+            font-weight: 600;
+            border-radius: 10px;
+            padding: 10px 24px;
+            font-size: 0.92rem;
+            text-decoration: none;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .btn-cancel:hover {
+            background-color: #e5e7eb;
+            color: #111827;
+        }
+        .btn-publish {
+            background: linear-gradient(135deg, #1a7a5e, #25a37a);
+            color: white;
+            border: none;
+            font-weight: 600;
+            border-radius: 10px;
+            padding: 10px 28px;
+            font-size: 0.92rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .btn-publish:hover {
+            background: linear-gradient(135deg, #145f48, #1a7a5e);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(26,122,94,0.3);
+        }
+        .divider {
+            border: none;
+            border-top: 1px solid #f3f4f6;
+            margin: 1.5rem 0;
+        }
+    </style>
+</head>
+<body>
+<div class="container mt-4" style="max-width: 700px;">
+
+    <div class="page-header">
+        <h2><i class="bi bi-pencil-square me-2"></i>Create New Blog Post</h2>
+        <span style="font-size:0.85rem; opacity:0.8;"><i class="bi bi-journal-richtext me-1"></i>New Entry</span>
+    </div>
+
+    <div class="form-card">
+        <form th:action="@{/save}" th:object="${post}" method="post">
+
+            <div class="mb-3">
+                <div class="label-row">
+                    <i class="bi bi-type field-icon"></i>
+                    <label for="title" class="form-label mb-0">Title</label>
+                </div>
+                <input type="text" th:field="*{title}" class="form-control" id="title"
+                       placeholder="Enter post title" required>
+            </div>
+
+            <div class="mb-3">
+                <div class="label-row">
+                    <i class="bi bi-person field-icon"></i>
+                    <label for="author" class="form-label mb-0">Author</label>
+                </div>
+                <input type="text" th:field="*{author}" class="form-control" id="author"
+                       placeholder="Enter author name" required>
+            </div>
+
+            <div class="mb-4">
+                <div class="label-row">
+                    <i class="bi bi-text-paragraph field-icon"></i>
+                    <label for="content" class="form-label mb-0">Content</label>
+                </div>
+                <textarea th:field="*{content}" class="form-control" id="content"
+                          rows="6" placeholder="Write your post content here..."></textarea>
+            </div>
+
+            <hr class="divider">
+
+            <div class="d-flex justify-content-between align-items-center">
+                <a href="/" class="btn-cancel">
+                    <i class="bi bi-arrow-left"></i> Cancel
+                </a>
+                <button type="submit" class="btn-publish">
+                    <i class="bi bi-send"></i> Publish Post
+                </button>
+            </div>
+
+        </form>
+    </div>
+
+</div>
+</body>
+</html>
